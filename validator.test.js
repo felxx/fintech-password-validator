@@ -7,3 +7,7 @@ test('deve rejeitar senha com menos de 8 caracteres', () => {
 test('deve rejeitar senha sem letra maiúscula', () => {
     expect(isValidPassword('abcde123@')).toBe(false);
 });
+
+test('deve rejeitar senha sem letra minúscula', () => {
+    expect(isValidPassword('ABCDE123@')).toBe(false);
+});
