@@ -11,3 +11,7 @@ test('deve rejeitar senha sem letra maiúscula', () => {
 test('deve rejeitar senha sem letra minúscula', () => {
     expect(isValidPassword('ABCDE123@')).toBe(false);
 });
+
+test('deve rejeitar senha sem número', () => {
+    expect(isValidPassword('Abcdefgh@')).toBe(false);
+});
