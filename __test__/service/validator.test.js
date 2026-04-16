@@ -1,4 +1,4 @@
-const isValidPassword = require('./validator');
+const isValidPassword = require('../../src/service/validator');
 
 test('deve rejeitar senha com menos de 8 caracteres', () => {
     expect(isValidPassword('Senha1*')).toBe(false);
