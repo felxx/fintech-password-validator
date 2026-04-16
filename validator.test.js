@@ -1,17 +1,25 @@
 const isValidPassword = require('./validator');
 
 test('deve rejeitar senha com menos de 8 caracteres', () => {
-    expect(isValidPassword('Abc1@')).toBe(false);
+    expect(isValidPassword('Senha1*')).toBe(false);
 });
 
 test('deve rejeitar senha sem letra maiúscula', () => {
-    expect(isValidPassword('abcde123@')).toBe(false);
+    expect(isValidPassword('senha123*')).toBe(false);
 });
 
 test('deve rejeitar senha sem letra minúscula', () => {
-    expect(isValidPassword('ABCDE123@')).toBe(false);
+    expect(isValidPassword('SENHA123*')).toBe(false);
 });
 
 test('deve rejeitar senha sem número', () => {
-    expect(isValidPassword('Abcdefgh@')).toBe(false);
+    expect(isValidPassword('Senhaaaa*')).toBe(false);
+});
+
+test('deve rejeitar senha sem caractere especial', () => {
+    expect(isValidPassword('Senha123')).toBe(false);
+});
+
+test('deve rejeitar senha com espaços em branco', () => {
+    expect(isValidPassword('Se nha123*')).toBe(false);
 });
