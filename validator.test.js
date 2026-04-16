@@ -23,3 +23,7 @@ test('deve rejeitar senha sem caractere especial', () => {
 test('deve rejeitar senha com espaços em branco', () => {
     expect(isValidPassword('Se nha123*')).toBe(false);
 });
+
+test('deve aceitar uma senha válida', () => {
+    expect(isValidPassword('Senha123*')).toBe(true);
+});
